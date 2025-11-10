@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Visual Pemasaran Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals (Amber/Neutral) -->
+    <!-- Application Structure Plan: Saya akan menggunakan struktur SPA berasaskan tab yang difokuskan pada peringkat 'funnel' (Tofu, Mofu, Bofu/Pillar). Ini lebih intuitif untuk pengguna yang ingin meneroka strategi berdasarkan matlamat semasa mereka. Setiap tab akan mendedahkan kad-kad interaktif untuk pelbagai jenis visual. Mengklik kad akan mendedahkan butiran (tujuan, contoh) dalam tetingkap modal, membolehkan penerokaan progresif. Ini lebih baik daripada hanya memaparkan jadual statik. -->
+    <!-- Visualization & Content Choices: Data sumber adalah kualitatif (jenis visual, tujuan). Tiada data kuantitatif, jadi Chart.js/Plotly tidak sesuai. Sebaliknya, 'visualisasi' adalah aplikasi itu sendiri. Saya akan menggunakan kad-kad HTML/Tailwind yang interaktif untuk setiap strategi (cth., 'How To', 'FOMO'). Interaksi: Pengguna mengklik tab peringkat (Tofu/Mofu/Bofu) untuk menapis kad. Mengklik kad individu akan mendedahkan butiran lanjut (tujuan, contoh) menggunakan logik JS untuk menukar paparan. Ini adalah cara terbaik untuk menterjemah data kategori ini secara interaktif. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-btn.active {
+            background-color: #c2410c;
+            color: white;
+            border-color: #c2410c;
+        }
+        .tab-btn {
+            transition: background-color 0.3s, color 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-neutral-800">
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-orange-800 mb-2">Panduan Visual Pemasaran Interaktif</h1>
+            <p class="text-lg text-neutral-600">Terokai strategi visual untuk setiap peringkat corong pemasaran (Tofu, Mofu, Bofu).</p>
+        </header>
+
+        <!-- Navigasi Tab -->
+        <nav class="flex border-b-2 border-orange-200 mb-8 justify-center">
+            <button class="tab-btn active text-lg font-semibold py-3 px-6 rounded-t-lg border-b-4 border-transparent hover:border-orange-600 focus:outline-none" data-tab="pengenalan">
+                Pengenalan
+            </button>
+            <button class="tab-btn text-lg font-semibold py-3 px-6 rounded-t-lg border-b-4 border-transparent hover:border-orange-600 focus:outline-none" data-tab="tofu">
+                Tofu (Hook)
+            </button>
+            <button class="tab-btn text-lg font-semibold py-3 px-6 rounded-t-lg border-b-4 border-transparent hover:border-orange-600 focus:outline-none" data-tab="mofu">
+                Mofu (Engagement)
+            </button>
+            <button class="tab-btn text-lg font-semibold py-3 px-6 rounded-t-lg border-b-4 border-transparent hover:border-orange-600 focus:outline-none" data-tab="bofu">
+                Bofu / Pillar (Trust)
+            </button>
+        </nav>
+
+        <!-- Kawasan Kandungan -->
+        <main id="content-area">
+
+            <!-- Kandungan Pengenalan -->
+            <div id="pengenalan-content" class="tab-content active p-4">
+                <h2 class="text-2xl font-semibold text-orange-700 mb-4">Selamat Datang!</h2>
+                <p class="text-neutral-700 text-base leading-relaxed mb-4">
+                    Aplikasi ini menterjemah laporan "Panduan Visualisasi Kandungan" kepada pengalaman interaktif. Laporan asal, yang memetakan jenis visual kepada peringkat pemasaran, telah disusun semula untuk penerokaan yang lebih mudah.
+                </p>
+                <p class="text-neutral-700 text-base leading-relaxed mb-6">
+                    Klik pada tab di atas (Tofu, Mofu, Bofu) untuk melihat strategi visual yang disyorkan untuk setiap peringkat. Kemudian, klik pada mana-mana kad strategi untuk melihat butiran penuh, termasuk tujuan utamanya dan contoh rujukan.
+                </p>
+                <div class="bg-orange-100 border-l-4 border-orange-500 text-orange-700 p-4 rounded-lg" role="alert">
+                    <p class="font-bold">Cara Mengguna</p>
+                    <p>1. Pilih Peringkat (cth., "Tofu"). <br> 2. Semak imbas strategi visual yang tersedia. <br> 3. Klik pada kad (cth., ""How To" Infografik") untuk butiran lanjut.</p>
+                </div>
+            </div>
+
+            <!-- Kandungan Tofu -->
+            <div id="tofu-content" class="tab-content p-4">
+                <h2 class="text-2xl font-semibold text-orange-700 mb-4">Strategi Visual Peringkat Tofu (Mancing/Hook)</h2>
+                <p class="text-neutral-700 text-base leading-relaxed mb-6">
+                    Visual di peringkat Tofu direka untuk satu tujuan: menghentikan prospek daripada menatal (*scrolling*). Fokus di sini adalah untuk memancing perhatian dengan pantas melalui penyelesaian masalah segera atau pandangan yang provokatif.
+                </p>
+                <div id="tofu-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kad akan dimasukkan oleh JS -->
+                </div>
+            </div>
+
+            <!-- Kandungan Mofu -->
+            <div id="mofu-content" class="tab-content p-4">
+                <h2 class="text-2xl font-semibold text-orange-700 mb-4">Strategi Visual Peringkat Mofu (Motivasi/Engagement)</h2>
+                <p class="text-neutral-700 text-base leading-relaxed mb-6">
+                    Setelah anda mendapat perhatian mereka (Tofu), Mofu adalah tentang membina penglibatan dan keinginan. Visual di sini bermain dengan emosi, seperti penyesalan (*pain*) atau 'Fear of Missing Out' (FOMO), untuk mendorong mereka lebih dekat kepada penyelesaian anda.
+                </p>
+                <div id="mofu-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kad akan dimasukkan oleh JS -->
+                </div>
+            </div>
+
+            <!-- Kandungan Bofu / Pillar -->
+            <div id="bofu-content" class="tab-content p-4">
+                <h2 class="text-2xl font-semibold text-orange-700 mb-4">Strategi Visual Peringkat Bofu / Content Pillar (Membina Kepercayaan)</h2>
+                <p class="text-neutral-700 text-base leading-relaxed mb-6">
+                    Ini adalah peringkat di mana anda membina kepercayaan dan membuktikan perniagaan anda adalah sah (*valid*). Visual fokus pada ketelusuran (*transparency*) dan bukti sosial (*social proof*), seperti proses di sebalik tabir dan testimoni pelanggan.
+                </p>
+                <div id="bofu-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kad akan dimasukkan oleh JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal untuk Butiran Strategi -->
+    <div id="modal" class="fixed inset-0 bg-black/60 z-40 hidden flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl p-6 sm:p-8 z-50 w-full max-w-lg mx-auto transform transition-all scale-95 opacity-0">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-2xl font-bold text-orange-800"></h3>
+                <button id="modal-close-btn" class_="text-neutral-500 hover:text-neutral-800 text-3xl font-bold">&times;</button>
+            </div>
+            <div class="text-neutral-700">
+                <h4 class="text-lg font-semibold text-orange-700 mb-2">Tujuan Utama:</h4>
+                <p id="modal-purpose" class="mb-4 text-base"></p>
+                <h4 class="text-lg font-semibold text-orange-700 mb-2">Contoh Struktur / Rujukan:</h4>
+                <p id="modal-example" class="bg-orange-50 p-4 rounded-lg border border-orange-200 text-base"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const strategyData = [
+                {
+                    id: 'tofu1',
+                    stage: 'tofu',
+                    title: '"How To" Infografik/Poster',
+                    purpose: 'Untuk memancing prospek dengan penyelesaian masalah segera.',
+                    example: 'Bagaimana untuk [Capai X] dalam [Masa Y] tanpa [Lakukan Z].'
+                },
+                {
+                    id: 'tofu2',
+                    stage: 'tofu',
+                    title: 'Imej Polarizing/Disruptive',
+                    purpose: 'Untuk menghentikan prospek daripada terus menatal (scrolling) dengan pandangan yang tidak konvensional.',
+                    example: 'Jangan sekali-kali mandi air panas jika anda ada ekzema. (Menggunakan tindakan yang tidak konvensional).'
+                },
+                {
+                    id: 'tofu_mofu',
+                    stage: 'mofu', // Diletakkan di Mofu untuk keseimbangan, walaupun ditanda Tofu/Mofu
+                    title: 'Visual Personaliti Terkenal',
+                    purpose: 'Menggunakan nama dan kisah hidup orang terkenal (atau tindakan mereka) untuk menarik pengikut mereka.',
+                    example: 'Imej Khairul Amin / Cristiano Ronaldo bersama headline yang mengaitkan struggle atau strategi mereka dengan masalah avatar anda.'
+                },
+                {
+                    id: 'mofu1',
+                    stage: 'mofu',
+                    title: 'Poster/Visual Penyesalan',
+                    purpose: 'Mendorong tindakan dengan menggunakan elemen penyesalan (pain) bagi mengelakkan kerugian masa depan.',
+                    example: 'Tiga perkara [Pengidap Ekzema] menyesal tak lakukan awal-awal.'
+                },
+                {
+                    id: 'mofu2',
+                    stage: 'mofu',
+                    title: 'Infografik \'Fear of Missing Out\' (FOMO)',
+                    purpose: 'Menekankan bahawa mereka akan ketinggalan maklumat atau penemuan baharu.',
+                    example: '99% pesakit ekzema akan mengabaikan maklumat terbaru 2024.'
+                },
+                {
+                    id: 'bofu1',
+                    stage: 'bofu',
+                    title: 'Imej/Foto Behind the Scene (BTS)',
+                    purpose: 'Menunjukkan proses kerja (bungkus, stok, aktiviti) untuk meningkatkan kepercayaan dan mengesahkan perniagaan itu valid.',
+                    example: 'Foto aktiviti pembungkusan yang rapi (seperti "Tujuh lapis pembungkusan") atau proses kiraan stok.'
+                },
+                {
+                    id: 'bofu2',
+                    stage: 'bofu',
+                    title: 'UGC (User Generated Content) / Testimoni',
+                    purpose: 'Imej/screenshot perbualan WhatsApp atau quote pengguna yang telah berjaya menggunakan produk.',
+                    example: 'Imej perbualan pelanggan yang menyatakan kos rawatan lama yang mahal, yang menunjukkan betapa kritikalnya masalah mereka.'
+                }
+            ];
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const contentArea = document.getElementById('content-area');
+            
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalTitle = document.getElementById('modal-title');
+            const modalPurpose = document.getElementById('modal-purpose');
+            const modalExample = document.getElementById('modal-example');
+
+            function createStrategyCard(strategy) {
+                return `
+                    <div class="strategy-card bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer" data-id="${strategy.id}">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-orange-800">${strategy.title}</h3>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function populateCards() {
+                const tofuContainer = document.getElementById('tofu-cards');
+                const mofuContainer = document.getElementById('mofu-cards');
+                const bofuContainer = document.getElementById('bofu-cards');
+
+                tofuContainer.innerHTML = '';
+                mofuContainer.innerHTML = '';
+                bofuContainer.innerHTML = '';
+
+                strategyData.forEach(strategy => {
+                    const cardHTML = createStrategyCard(strategy);
+                    if (strategy.stage === 'tofu') {
+                        tofuContainer.innerHTML += cardHTML;
+                    } else if (strategy.stage === 'mofu') {
+                        mofuContainer.innerHTML += cardHTML;
+                    } else if (strategy.stage === 'bofu') {
+                        bofuContainer.innerHTML += cardHTML;
+                    }
+                });
+            }
+
+            function openModal(strategyId) {
+                const strategy = strategyData.find(s => s.id === strategyId);
+                if (!strategy) return;
+
+                modalTitle.textContent = strategy.title;
+                modalPurpose.textContent = strategy.purpose;
+                modalExample.textContent = strategy.example;
+
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+
+            function closeModal() {
+                modalContent.classList.add('scale-95', 'opacity-0');
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 200);
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        if (content.id === `${tabId}-content`) {
+                            content.classList.add('active');
+                        } else {
+                            content.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            contentArea.addEventListener('click', (e) => {
+                const card = e.target.closest('.strategy-card');
+                if (card) {
+                    const strategyId = card.getAttribute('data-id');
+                    openModal(strategyId);
+                }
+            });
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            populateCards();
+        });
+    </script>
+</body>
+</html>
